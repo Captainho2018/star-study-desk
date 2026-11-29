@@ -1,48 +1,35 @@
 'use strict';
-// ===== 手绘动画绘本矢量库：深棕描边 + 水彩渐变 + 大眼睛高光，纯 SVG 离线可用 =====
-const ART = (() => {
-  const ink = '#6b4f3a';
-  const W = (inner, vb, cls) => '<svg class="cartoon '+cls+'" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
-  const eye = (x,y,r=9) => '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*1.22)+'" fill="#3b2d24"/><circle cx="'+(x+3.1)+'" cy="'+(y-4.2)+'" r="'+(r*0.36)+'" fill="#fff"/><circle cx="'+(x-2.4)+'" cy="'+(y+3.2)+'" r="'+(r*0.17)+'" fill="#fff" opacity=".72"/>';
-  const blush = (x,y) => '<ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="6.5" fill="#f2a2b6" opacity=".5"/>';
-
-  // 三口之家头像：绘本线条风格
-  const avatarKid = W(`
-    <circle cx="40" cy="40" r="36" fill="#fff1d9" stroke="${ink}" stroke-width="3"/>
-    <circle cx="40" cy="34" r="20" fill="#fff6e6" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M20 30 Q22 9 40 10 Q58 9 60 30 Q50 21 40 23 Q30 21 20 30 Z" fill="#6b4f3a"/>
-    <circle cx="21" cy="24" r="6" fill="#e88faa" stroke="${ink}" stroke-width="2"/>
-    <circle cx="59" cy="24" r="6" fill="#e88faa" stroke="${ink}" stroke-width="2"/>
-    ${eye(33,35,3)}${eye(47,35,3)}
-    ${blush(27,42)}${blush(53,42)}
-    <path d="M36 43 Q40 49 44 43" fill="none" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M23 69 Q40 56 57 69 L57 77 L23 77 Z" fill="#7fc79a" stroke="${ink}" stroke-width="2.5"/>
-  `,'0 0 80 80','c-avatar');
-  const avatarDad = W(`
-    <circle cx="40" cy="40" r="36" fill="#e4f2fb" stroke="${ink}" stroke-width="3"/>
-    <circle cx="40" cy="34" r="20" fill="#fff2df" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M21 28 Q24 11 40 12 Q56 11 59 28 Q50 21 40 22 Q30 21 21 28 Z" fill="#4a423c"/>
-    <rect x="27" y="30" width="11" height="9" rx="3.5" fill="none" stroke="${ink}" stroke-width="2"/>
-    <rect x="42" y="30" width="11" height="9" rx="3.5" fill="none" stroke="${ink}" stroke-width="2"/>
-    <path d="M38 34 h4" stroke="${ink}" stroke-width="2"/>
-    ${eye(32,35,2)}${eye(48,35,2)}
-    <path d="M35 45 Q40 49 45 45" fill="none" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M23 69 Q40 56 57 69 L57 77 L23 77 Z" fill="#79b6d8" stroke="${ink}" stroke-width="2.5"/>
-  `,'0 0 80 80','c-avatar');
-  const avatarMom = W(`
-    <circle cx="40" cy="40" r="36" fill="#fde9f0" stroke="${ink}" stroke-width="3"/>
-    <path d="M18 42 Q15 13 40 12 Q65 13 62 42 L62 69 Q54 58 54 42 Q26 58 26 42 Q26 58 18 69 Z" fill="#6b4f3a"/>
-    <circle cx="40" cy="34" r="19" fill="#fff6e6" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M21 30 Q24 11 40 12 Q56 11 59 30 Q50 22 40 24 Q30 22 21 30 Z" fill="#6b4f3a"/>
-    <circle cx="55" cy="22" r="4.5" fill="#e88faa" stroke="${ink}" stroke-width="2"/>
-    ${eye(33,35,3)}${eye(47,35,3)}
-    ${blush(27,42)}${blush(53,42)}
-    <path d="M36 43 Q40 49 44 43" fill="none" stroke="${ink}" stroke-width="2.5"/>
-    <path d="M23 69 Q40 56 57 69 L57 77 L23 77 Z" fill="#e88faa" stroke="${ink}" stroke-width="2.5"/>
-  `,'0 0 80 80','c-avatar');
-
-  return {avatars:{kid:avatarKid,dad:avatarDad,mom:avatarMom}};
-})();
+const ART = {avatars:{
+  kid:'./art/ui-avatar-kid.jpg',
+  dad:'./art/ui-avatar-dad.jpg',
+  mom:'./art/ui-avatar-mom.jpg'
+}};
+const taskArtwork = [
+  ['✏️','铅笔','./art/word-pencil.jpg'],
+  ['📚','书本','./art/ui-nav-reading.jpg'],
+  ['📝','写作','./art/word-pencil.jpg'],
+  ['📒','练习本','./art/ui-notebook.jpg'],
+  ['🥛','奶瓶','./art/word-milk.jpg'],
+  ['🍚','餐碗','./art/ui-nav-meals.jpg'],
+  ['🎒','书包','./art/word-backpack.jpg'],
+  ['🌙','月亮','./art/word-moon.jpg'],
+  ['⭐','星星','./art/ui-star.jpg'],
+  ['🎨','画画','./art/ui-palette.jpg'],
+  ['🏃','运动','./art/ui-shoe.jpg'],
+  ['🔬','科学','./art/ui-microscope.jpg'],
+  ['🧩','拼图','./art/ui-puzzle.jpg'],
+  ['😴','休息','./art/ui-bed.jpg'],
+  ['🏸','羽毛球','./art/ui-shuttle.jpg'],
+  ['🚗','小汽车','./art/ui-car.jpg'],
+  ['💬','聊天','./art/ui-chat.jpg'],
+  ['🔢','数学','./art/ui-blocks.jpg'],
+  ['📖','故事书','./art/ui-nav-reading.jpg'],
+  ['🎲','桌游','./art/ui-dice.jpg'],
+  ['🪁','风筝','./art/ui-kite.jpg'],
+  ['🐸','青蛙','./art/ui-frog.jpg'],
+  ['🎁','礼物','./art/ui-gift.jpg']
+];
+const artworkBySymbol = new Map(taskArtwork.map(([symbol,,url])=>[symbol,url]));
 const tasks = [
   ['snack','🥛','放学后加餐','牛肉干、腰果、牛奶',0,0],
   ['study-1','✏️','第一轮作业','专注 20 分钟 · 休息 5 分钟',20,5],
@@ -152,8 +139,59 @@ const englishQuestions = [
   ['□','umbrella',['sail','kite','hat'],'umbrella 的意思是「雨伞」。',3,'./art/word-umbrella.jpg',35,'雨伞','一块撑开遮雨的红布，下方有弯钩手柄'],
   ['□','lighthouse',['cottage','bridge','windmill'],'lighthouse 的意思是「灯塔」。',3,'./art/word-lighthouse.jpg',36,'灯塔','海边的红白高塔，顶上亮着给船指路的灯'],
   ['□','shell',['stone','leaf','feather'],'shell 的意思是「贝壳」。',3,'./art/word-shell.jpg',37,'贝壳','海边捡到的扇形小物件，上面有一条条纹路'],
-  ['□','seagull',['duck','penguin','crab'],'seagull 的意思是「海鸥」。',3,'./art/word-seagull.jpg',38,'海鸥','在海边飞翔的白鸟，翅尖黑色，嘴是黄色']
+  ['□','seagull',['duck','penguin','crab'],'seagull 的意思是「海鸥」。',3,'./art/word-seagull.jpg',38,'海鸥','在海边飞翔的白鸟，翅尖黑色，嘴是黄色'],
+  ["□","banana",["pear","apple","carrot"],"banana 的意思是「香蕉」。",1,"./art/word-banana.jpg",39,"香蕉","一根弯弯的黄色水果"],
+  ["□","pencil",["pen","crayon","ruler"],"pencil 的意思是「铅笔」。",1,"./art/word-pencil.jpg",40,"铅笔","一支细长的书写工具，一端细尖，一端带橡皮"],
+  ["□","backpack",["hat","shirt","box"],"backpack 的意思是「双肩书包」。",1,"./art/word-backpack.jpg",41,"双肩书包","一个红色袋子，有两条背带"],
+  ["□","hat",["shoe","scarf","glove"],"hat 的意思是「帽子」。",1,"./art/word-hat.jpg",42,"帽子","戴在头上遮阳的棕色物件"],
+  ["□","leaf",["flower","grass","branch"],"leaf 的意思是「叶子」。",1,"./art/word-leaf.jpg",43,"叶子","绿色的扁平植物部分，上面有细纹"],
+  ["□","flower",["leaf","tree","seed"],"flower 的意思是「花」。",1,"./art/word-flower.jpg",44,"花","黄色花瓣围着花心，下面有绿色细茎"],
+  ["□","fish",["bird","crab","frog"],"fish 的意思是「鱼」。",1,"./art/word-fish.jpg",45,"鱼","红色水中动物，长有鳍和尾巴"],
+  ["□","bird",["fish","butterfly","rabbit"],"bird 的意思是「鸟」。",1,"./art/word-bird.jpg",46,"鸟","有翅膀、羽毛和尖嘴的蓝色小动物"],
+  ["□","ball",["box","kite","drum"],"ball 的意思是「球」。",1,"./art/word-ball.jpg",47,"球","带有黑白图案、能踢能滚的圆形玩具"],
+  ["□","carrot",["pear","banana","tomato"],"carrot 的意思是「胡萝卜」。",1,"./art/word-carrot.jpg",48,"胡萝卜","橙色长根，顶上长着绿色叶子"],
+  ["□","tomato",["carrot","pear","banana"],"tomato 的意思是「番茄」。",1,"./art/word-tomato.jpg",49,"番茄","皮是红色的圆形蔬果，顶部有绿色小蒂"],
+  ["□","pear",["tomato","apple","carrot"],"pear 的意思是「梨」。",1,"./art/word-pear.jpg",50,"梨","底部圆、顶部窄的水果，表皮偏黄绿"],
+  ["□","butterfly",["bird","bee","fish"],"butterfly 的意思是「蝴蝶」。",1,"./art/word-butterfly.jpg",51,"蝴蝶","一只两侧翅膀色彩鲜艳的小昆虫"],
+  ["□","crab",["turtle","fish","frog"],"crab 的意思是「螃蟹」。",1,"./art/word-crab.jpg",52,"螃蟹","一只红色海边动物，前面有两把大钳子"],
+  ["□","train",["bus","boat","truck"],"train 的意思是「火车」。",1,"./art/word-train.jpg",53,"火车","有轮子和烟囱的红色车头，沿铁轨行驶"],
+  ["□","boat",["train","bus","plane"],"boat 的意思是「小船」。",1,"./art/word-boat.jpg",54,"小船","一艘橙色的小木制水上交通工具"],
+  ["□","walk",["jump","swim","sleep"],"walk 的意思是「走路」。",2,"./art/word-walk.jpg",55,"走路","孩子一步一步地向前移动"],
+  ["□","dance",["walk","read","swim"],"dance 的意思是「跳舞」。",2,"./art/word-dance.jpg",56,"跳舞","孩子跟着音乐摆动身体，双手举高"],
+  ["□","sleep",["eat","read","jump"],"sleep 的意思是「睡觉」。",2,"./art/word-sleep.jpg",57,"睡觉","孩子躺在床上，闭着眼睛"],
+  ["□","eat",["drink","run","draw"],"eat 的意思是「吃东西」。",2,"./art/word-eat.jpg",58,"吃东西","孩子用勺子把碗里的食物送向嘴边"],
+  ["□","drink",["eat","sleep","write"],"drink 的意思是「喝」。",2,"./art/word-drink.jpg",59,"喝","孩子把杯子举到嘴边"],
+  ["□","write",["read","drink","clap"],"write 的意思是「写字」。",2,"./art/word-write.jpg",60,"写字","孩子拿铅笔在有横线的本子上写字"],
+  ["□","draw",["sing","kick","drink"],"draw 的意思是「画画」。",2,"./art/word-draw.jpg",61,"画画","孩子用蜡笔在纸上画出一个红色花朵"],
+  ["□","sing",["draw","sleep","cycle"],"sing 的意思是「唱歌」。",2,"./art/word-sing.jpg",62,"唱歌","孩子对着麦克风，张嘴发出带旋律的声音"],
+  ["□","kick",["catch","draw","climb"],"kick 的意思是「踢」。",2,"./art/word-kick.jpg",63,"踢","孩子抬脚用力碰足球"],
+  ["□","catch",["kick","brush","wave"],"catch 的意思是「接住」。",2,"./art/word-catch.jpg",64,"接住","孩子伸出双手接球"],
+  ["□","cycle",["walk","climb","swim"],"cycle 的意思是「骑自行车」。",2,"./art/word-cycle.jpg",65,"骑自行车","孩子坐在两个轮子的车上踩踏板"],
+  ["□","climb",["sleep","dance","cycle"],"climb 的意思是「攀爬」。",2,"./art/word-climb.jpg",66,"攀爬","孩子手脚并用，沿梯子往上移动"],
+  ["□","wave",["clap","kick","drink"],"wave 的意思是「挥手」。",2,"./art/word-wave.jpg",67,"挥手","孩子举起一只手向另一边示意再见"],
+  ["□","clap",["wave","catch","eat"],"clap 的意思是「拍手」。",2,"./art/word-clap.jpg",68,"拍手","孩子把两只手掌合在一起，发出声音"],
+  ["□","brush",["write","catch","sing"],"brush 的意思是「刷」。",2,"./art/word-brush.jpg",69,"刷","孩子拿牙刷清洁牙齿"],
+  ["□","play",["cycle","read","draw"],"play 可以表示「演奏」；play the piano 就是「弹钢琴」。",2,"./art/word-play.jpg",70,"演奏","孩子坐在琴凳上，用双手按黑白琴键"],
+  ["□","rain",["snow","cloud","rainbow"],"rain 的意思是「雨」。",3,"./art/word-rain.jpg",71,"雨","许多水滴从天空落下来"],
+  ["□","cloud",["rain","moon","river"],"cloud 的意思是「云」。",3,"./art/word-cloud.jpg",72,"云","蓝色天空里漂浮的一团白色物体"],
+  ["□","moon",["cloud","sun","rain"],"moon 的意思是「月亮」。",3,"./art/word-moon.jpg",73,"月亮","夜空里弯弯的明亮天体"],
+  ["□","rainbow",["cloud","bridge","moon"],"rainbow 的意思是「彩虹」。",3,"./art/word-rainbow.jpg",74,"彩虹","天空中弯成拱形的七彩色带"],
+  ["□","bridge",["path","tower","tunnel"],"bridge 的意思是「桥」。",3,"./art/word-bridge.jpg",75,"桥","跨在水流上方，可以走到另一边"],
+  ["□","mountain",["beach","river","cloud"],"mountain 的意思是「山」。",3,"./art/word-mountain.jpg",76,"山","高高的地形，顶端盖着白雪"],
+  ["□","river",["pool","beach","mountain"],"river 的意思是「河流」。",3,"./art/word-river.jpg",77,"河流","在两岸之间蜿蜒流动的水"],
+  ["□","beach",["mountain","forest","river"],"beach 的意思是「沙滩」。",3,"./art/word-beach.jpg",78,"沙滩","海边一片铺着细沙的地方"],
+  ["□","headphones",["helmet","lantern","compass"],"headphones 的意思是「耳机」。",3,"./art/word-headphones.jpg",79,"耳机","两只耳罩由一条弧形带连在一起"],
+  ["□","telescope",["lantern","compass","camera"],"telescope 的意思是「望远镜」。",3,"./art/word-telescope.jpg",80,"望远镜","立在三脚架上的长筒，用来看远处"],
+  ["□","lantern",["headphones","helmet","telescope"],"lantern 的意思是「灯笼」。",3,"./art/word-lantern.jpg",81,"灯笼","圆圆的纸罩，里面能点亮"],
+  ["□","sailboat",["train","bridge","wheelbarrow"],"sailboat 的意思是「帆船」。",3,"./art/word-sailboat.jpg",82,"帆船","一艘靠大帆被风推动的小船"],
+  ["□","helmet",["hat","headphones","scarf"],"helmet 的意思是「头盔」。",3,"./art/word-helmet.jpg",83,"头盔","骑车时用来保护头部的硬壳"],
+  ["□","wheelbarrow",["sailboat","train","bicycle"],"wheelbarrow 的意思是「独轮手推车」。",3,"./art/word-wheelbarrow.jpg",84,"独轮手推车","有一个轮子、两个把手和装东西的木斗"],
+  ["□","turtle",["crab","dolphin","fish"],"turtle 的意思是「乌龟」。",3,"./art/word-turtle.jpg",85,"乌龟","一只背着硬壳的绿色动物"],
+  ["□","dolphin",["turtle","shark","seagull"],"dolphin 的意思是「海豚」。",3,"./art/word-dolphin.jpg",86,"海豚","从海里跃出、有背鳍和长嘴的灰色哺乳动物"]
 ];
+const mealNames={breakfast:'早餐',lunch:'午餐',dinner:'晚餐'};
+const mealSteps={ready:'准备好，坐下吃饭',focus:'专心吃一会儿',talk:'和家长聊聊这顿饭'};
+const mealFeelings={hungry:'还想吃一点',okay:'刚刚好',full:'已经饱了'};
 const key = 'star-study-desk:v1';
 const passwordKey = 'star-study-desk:parent-password';
 let unlockedUntil=0, lockTimer, changingPassword=false, authBusy=false, offlineReady=false;
@@ -193,8 +231,15 @@ let page = 'today', editTask = null, editReward = null, activeDay = dateKey(), t
 const main = document.querySelector('#main');
 const timerDialog = document.querySelector('#timer');
 const dateFormatter = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
-const iconList = ['✏️','📚','📝','📒','🥛','🍚','🎒','🌙','⭐','🎨','🏃','🔬','🧩','😴','🏸','🚗','💬','🔢'];
+const taskIconOptions=taskArtwork.slice(0,18);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function paintedImage(url,cls) {
+  return '<img class="'+cls+'" src="'+url+'" alt="" draggable="false">';
+}
+function paintedIcon(symbol) {
+  const url=artworkBySymbol.get(symbol);
+  return url?paintedImage(url,'painted-icon'):escape(symbol);
+}
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2);
 function dateKey() {
   const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -221,11 +266,11 @@ function celebrate(origin) {
   ring.className = 'fx-ring';
   ring.style.left = x+'px'; ring.style.top = y+'px';
   fxHost.appendChild(ring);
-  const glyphs = ['✿','❀','🌸','🍃','✨','🌟','💫','🌼','🍀'];
+  const confetti = ['./art/ui-star.jpg','./art/ui-shell.jpg','./art/ui-kite.jpg'];
   for (let i=0;i<18;i++) {
     const bit = document.createElement('span');
     bit.className = 'fx-bit';
-    bit.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    bit.style.backgroundImage = 'url("'+confetti[Math.floor(Math.random()*confetti.length)]+'")';
     const angle = Math.PI*2*i/18 + Math.random()*0.3;
     const dist = 60 + Math.random()*90;
     bit.style.left = x+'px'; bit.style.top = y+'px';
@@ -283,14 +328,30 @@ function familyCard() {
   const yesterday=accountLedger('dad').find(item=>item.date===shiftDay(date,-1));
   const status=row?(row.met?'今天已记 +'+row.points+' 分':'今天重新练习，下一次从 5 分开始。'):
     '爸妈今天做到的话，可加 '+(5*(1+(yesterday?.count||0)))+' 分。';
-  return '<div class="card family-card"><h2>🐸 爸妈加分计划</h2><p>'+status+'</p><p>小卖部余额 <strong>'+familyBalance()+' 分</strong></p><button class="quiet" data-open="shop">去小卖部</button></div>';
+  return '<div class="card family-card"><h2 class="painted-heading"><img src="./art/ui-frog.jpg" alt="" draggable="false">爸妈加分计划</h2><p>'+status+'</p><p>小卖部余额 <strong>'+familyBalance()+' 分</strong></p><button class="quiet" data-open="shop">去小卖部</button></div>';
 }
 const stages = [
-  {at:0,name:'窝里的小奶猫',art:'./art/art-pet0.jpg'},
-  {at:8,name:'爱捡贝壳的小猫',art:'./art/art-pet1.jpg'},
-  {at:24,name:'海岸探险猫',art:'./art/art-pet2.jpg'},
-  {at:50,name:'灯塔守望猫',art:'./art/art-pet3.jpg'}
-];
+  [0,'窝里的小奶猫','./art/art-pet0.jpg'],
+  [3,'藤篮里的小困猫','./art/pet-stage-01.jpg'],
+  [5,'窗边伸懒腰','./art/pet-stage-02.jpg'],
+  [8,'爱捡贝壳的小猫','./art/art-pet1.jpg'],
+  [12,'潮池里的小爪印','./art/pet-stage-03.jpg'],
+  [16,'木栈桥上的第一步','./art/pet-stage-04.jpg'],
+  [20,'向日葵边的朋友','./art/pet-stage-05.jpg'],
+  [24,'海岸探险猫','./art/art-pet2.jpg'],
+  [30,'港湾纸船手','./art/pet-stage-06.jpg'],
+  [36,'跳过漂流木','./art/pet-stage-07.jpg'],
+  [43,'蓝夜看潮猫','./art/pet-stage-08.jpg'],
+  [50,'灯塔守望猫','./art/art-pet3.jpg'],
+  [65,'石阶上的旅行猫','./art/pet-stage-09.jpg'],
+  [82,'花坡上的追风猫','./art/pet-stage-10.jpg'],
+  [102,'海墙上的平衡猫','./art/pet-stage-11.jpg'],
+  [125,'晚霞浮标猫','./art/pet-stage-12.jpg'],
+  [152,'怀揣罗盘的猫','./art/pet-stage-13.jpg'],
+  [184,'乘风的小船长','./art/pet-stage-14.jpg'],
+  [222,'星空观测猫','./art/pet-stage-15.jpg'],
+  [268,'追彗星的海岸猫','./art/pet-stage-16.jpg']
+].map(([at,name,art])=>({at,name,art}));
 const waterGoal = 8; // 每天建议 8 杯（约 1600ml）
 const waterBonus = (data=state) => Object.values(data.waterDays||{}).filter(count=>count>=waterGoal).length;
 function petCard(full=false) {
@@ -298,13 +359,15 @@ function petCard(full=false) {
   const level=stages.filter(stage=>stage.at<=xp).length-1;
   const next=stages[level+1], pet=stages[level];
   const progress=next?Math.min(100,(xp-pet.at)*100/(next.at-pet.at)):100;
-  return '<div class="card habitat '+(full?'habitat-full':'')+'"><img class="pet-scene" src="'+pet.art+'" alt=""><h2>'+pet.name+'</h2>'+
-    '<p>'+xp+' 成长值'+(next?' · 距离下一阶段还差 '+(next.at-xp):' · 已长成灯塔守望猫')+'</p>'+
+  return '<div class="card habitat '+(full?'habitat-full':'')+'"><img class="pet-scene" src="'+pet.art+'" alt="">'+
+    '<div class="section-head"><h2>'+pet.name+'</h2><small class="tiny-tag">第 '+(level+1)+' / '+stages.length+' 阶段</small></div>'+
+    '<p>'+xp+' 成长值'+(next?' · 距离下一阶段还差 '+(next.at-xp):' · 已解锁全部阶段')+'</p>'+
     '<div class="bar" role="progressbar" aria-label="猫咪成长进度" aria-valuenow="'+Math.round(progress)+'"><span style="width:'+progress+'%"></span></div>'+
-    (full?'<p>每颗星星、每道攻克过的题目和每次喝水达标，都会让宠物一点点长大。兑换奖品不会影响成长值。</p><ol class="pet-trail">'+stages.map((s,i)=>'<li '+(i===level?'aria-current="step"':'')+'><img class="pet-stage-thumb" src="'+s.art+'" alt=""><span>'+s.name+' · '+s.at+'</span></li>').join('')+'</ol>':'<button class="quiet" data-open="pet">看看我的宠物</button>')+'</div>';
+    (full?'<p>每颗星星、每道攻克过的标点题和每次喝水达标，都会让猫咪一点点长大。新模样会在升级时揭晓。</p>':
+      '<button class="quiet" data-open="pet">看看我的宠物</button>')+'</div>';
 }
 function renderPet() {
-  return header('宠物小窝','攒成长值，陪海边的小奶猫长成灯塔守望猫。')+'<div class="pane">'+petCard(true)+'</div>';
+  return header('宠物小窝','攒成长值，看看小猫今天长成了什么样。')+'<div class="pane">'+petCard(true)+'</div>';
 }
 // ===== 喝水打卡 =====
 const waterToday = () => state.waterDays[dateKey()] || 0;
@@ -335,7 +398,7 @@ function renderWater() {
 function familySettings() {
   const ownerBlock = owner => {
     const log=accountLedger(owner).slice(-7).reverse();
-    return '<div class="member-block"><h3>'+ART.avatars[owner]+' '+accountNames[owner]+'的账户</h3>'+
+    return '<div class="member-block"><h3>'+paintedImage(ART.avatars[owner],'family-avatar')+' '+accountNames[owner]+'的账户</h3>'+
       '<form id="family-form-'+owner+'" class="fields"><div class="form-grid"><label>记录日期<input type="date" name="day" required max="'+dateKey()+'" value="'+dateKey()+'"></label><label>今天做到了吗？<select name="met"><option value="yes">做到了</option><option value="no">今天重新练习</option></select></label></div><div class="actions"><button class="primary">保存这天记录</button></div></form>'+
       '<ul class="history">'+(log.map(row=>'<li>'+row.date+' · '+(row.met?'连续 '+row.count+' 天，+'+row.points+' 分':'重新开始')+'</li>').join('')||'<li>还没有记录</li>')+'</ul>'+
       '<form id="opening-form-'+owner+'" class="fields"><label>从纸本带过来的起始分<input name="opening" type="number" required min="0" max="99999" value="'+accountOpening(owner)+'"></label><div class="actions"><button class="quiet">保存起始分</button></div></form></div>';
@@ -346,14 +409,14 @@ function familySettings() {
 
 editorPlan=planFor(dateKey());
 function header(title, subtitle, compact=false) {
-  return '<div class="top"><span>'+dateFormatter.format(new Date())+'</span><span class="wallet">★ 可用 '+(earned()-allocated())+' 颗</span></div>'+
+  return '<div class="top"><span class="date-display"><img src="./art/ui-calendar.jpg" alt="" draggable="false">'+dateFormatter.format(new Date())+'</span><span class="wallet"><img src="./art/ui-star.jpg" alt="" draggable="false">可用 '+(earned()-allocated())+' 颗</span></div>'+
   '<header class="hero'+(compact?' hero-compact':'')+'"><div class="hero-copy"><h1>'+title+'</h1><p>'+subtitle+'</p></div></header>';
 }
 const questStars = task => {
   const n = task.minutes>=20?3:task.minutes>0?2:1;
   return '★'.repeat(n)+'☆'.repeat(3-n);
 };
-const FLAG_SVG = '<svg class="quest-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V3.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.2l11.5 3.6L7 11.4z" fill="currentColor"/></svg>';
+const questFlag = '<img class="quest-flag" src="./art/ui-flag.jpg" alt="" draggable="false">';
 function renderToday() {
   const list = activeTasks();
   const done = list.filter(task=>Object.hasOwn(today(),task.id)).length;
@@ -363,11 +426,12 @@ function renderToday() {
     const checked = Object.hasOwn(today(),task.id);
     const isNext = next && task.id===next.id;
     const status = checked?'done':isNext?'current':'todo';
-    const node = checked?FLAG_SVG:'<b>'+(idx+1)+'</b>';
+    const node = checked?questFlag:'<b>'+(idx+1)+'</b>';
     return '<li class="quest '+status+'">'+
       '<div class="quest-node" aria-hidden="true">'+node+'</div>'+
       '<article class="quest-card">'+
-        '<span class="quest-emoji" aria-hidden="true">'+escape(task.icon)+'</span>'+
+        '<span class="quest-emoji" aria-hidden="true">'+(task.id==='snack'&&task.icon==='🥛'
+          ?paintedImage('./art/ui-snack.jpg','painted-icon'):paintedIcon(task.icon))+'</span>'+
         '<div class="quest-info">'+(isNext?'<span class="quest-next">下一关</span>':'')+
         '<div class="task-name">'+escape(task.name)+'</div><small>'+escape(task.note)+'</small>'+
         '<span class="quest-stars" aria-hidden="true">'+questStars(task)+'</span></div>'+
@@ -393,20 +457,20 @@ function renderShop() {
   const accountCards=accounts.map(a=>{
     const savePct=Math.min(100,Math.round(a.earned*100/maxEarn));
     const spendPct=a.earned?Math.min(100,Math.round(a.spent*100/a.earned)):0;
-    return '<article class="card account-card"><div class="account-title">'+ART.avatars[a.key]+'<div><h2>'+a.name+'</h2><small>可用 '+a.balance+'</small></div></div>'+
+    return '<article class="card account-card"><div class="account-title">'+paintedImage(ART.avatars[a.key],'family-avatar')+'<div><h2>'+a.name+'</h2><small>可用 '+a.balance+'</small></div></div>'+
       '<div class="acc-metric"><span>累计积攒</span><b>'+a.earned+'</b></div>'+
       '<div class="bar" role="progressbar" aria-label="'+a.name+'积攒进度" aria-valuenow="'+a.earned+'" aria-valuemax="'+maxEarn+'"><span style="width:'+savePct+'%"></span></div>'+
       '<div class="acc-metric"><span>累计消耗</span><b>'+a.spent+'</b></div>'+
       '<div class="bar spend" role="progressbar" aria-label="'+a.name+'消耗进度" aria-valuenow="'+a.spent+'" aria-valuemax="'+Math.max(1,a.earned)+'"><span style="width:'+spendPct+'%"></span></div></article>';
   }).join('');
   const cards = (family) => state.rewards.filter(reward=>(reward.currency==='family')===family).map(reward=>
-    '<article class="card"><span class="emoji">'+escape(reward.icon)+'</span><h2>'+escape(reward.name)+'</h2><p>需要 '+reward.cost+unit(reward)+'</p>'+
+    '<article class="card"><span class="emoji">'+paintedIcon(reward.icon)+'</span><h2>'+escape(reward.name)+'</h2><p>需要 '+reward.cost+unit(reward)+'</p>'+
     (family?'<label class="buy-owner">从谁账户扣<select data-owner="'+escape(reward.id)+'"><option value="dad">爸爸（'+memberBalance('dad')+' 分）</option><option value="mom">妈妈（'+memberBalance('mom')+' 分）</option></select></label>':'')+
     '<div class="actions"><button class="primary" data-buy="'+escape(reward.id)+'" '+((family?familyBalance():earned()-allocated())<reward.cost?'disabled':'')+'>申请兑换</button></div></article>').join('')||'<p>还没有奖励。</p>';
   return header('星星商店','用攒下的星星或爸妈积分兑换奖励，看看每个人攒了多少、花了多少。')+'<div class="pane">'+
     '<section class="card accounts-card"><h2>三个人的积分账户</h2><div class="accounts-grid">'+accountCards+'</div></section>'+
     '<h2 class="shop-heading">学习星星</h2><div class="shop-grid">'+cards(false)+
-    '</div><h2 class="shop-heading sub">🐸 小卖部 · 爸爸 '+memberBalance('dad')+' 分 · 妈妈 '+memberBalance('mom')+' 分</h2><div class="shop-grid">'+cards(true)+
+    '</div><h2 class="shop-heading sub painted-heading"><img src="./art/ui-frog.jpg" alt="" draggable="false">小卖部 · 爸爸 '+memberBalance('dad')+' 分 · 妈妈 '+memberBalance('mom')+' 分</h2><div class="shop-grid">'+cards(true)+
     '</div><div class="card sub"><h2>我的兑换记录</h2><ul class="history">'+(state.requests.slice().reverse().map(request=>'<li>'+escape(request.name)+' · '+request.cost+unit(request)+(request.owner?' · '+accountNames[request.owner]:'')+' · '+names[request.status]+'</li>').join('')||'<li>还没有兑换记录</li>')+'</ul></div></div>';
 }
 // ===== 作战通用引擎：标点 / 英文共用，含「答对加星」与「每题倒计时」 =====
@@ -432,7 +496,7 @@ function createBattle(cfg) {
   function tick() {
     const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     const label=document.querySelector('#quiz-timer');
-    if(label) label.textContent='⏱ '+left+'s';
+    if(label) label.textContent='剩余 '+left+'s';
     const fill=document.querySelector('#quiz-timebar-fill');
     if(fill){fill.style.width=(left/(duration||1)*100)+'%';fill.classList.toggle('urgent',left<=5);}
     if(left<=0){
@@ -446,7 +510,7 @@ function createBattle(cfg) {
     duration=quizSeconds(current().level);
     deadline=Date.now()+duration*1000;
     const label=document.querySelector('#quiz-timer');
-    if(label) label.textContent='⏱ '+duration+'s';
+    if(label) label.textContent='剩余 '+duration+'s';
     const fill=document.querySelector('#quiz-timebar-fill');
     if(fill){fill.style.width='100%';fill.classList.remove('urgent');}
     ticker=setInterval(tick,200);
@@ -466,15 +530,15 @@ function createBattle(cfg) {
           escape(solved?quiz.meaning:quiz.clue)+'"></figure>'
       : '<p class="quiz-sentence">'+sentence+'</p>';
     return opening+levels+'<section class="pane card quiz'+(quiz.image?' picture-quiz':'')+'"><div class="quiz-head"><h2>第 '+(index+1)+' / '+order.length+' 题</h2>'+
-      '<span class="quiz-timer" id="quiz-timer" aria-label="本题剩余时间">⏱ '+quizSeconds(quiz.level)+'s</span>'+
+      '<span class="quiz-timer" id="quiz-timer" aria-label="本题剩余时间">剩余 '+quizSeconds(quiz.level)+'s</span>'+
       '<span class="quiz-level" title="难度">'+levelStars(quiz.level)+'</span></div>'+
       '<div class="quiz-timebar" aria-hidden="true"><span id="quiz-timebar-fill"></span></div>'+
       prompt+'<div class="punct-options">'+quiz.options.map(option=>'<button class="quiet'+(solved&&option===quiz.answer?' correct-option':'')+'" data-punctuation="'+escape(option)+'" '+(solved?'disabled':'')+'>'+escape(option)+'</button>').join('')+
-      '</div><div class="feedback" id="feedback" role="status">'+(solved?(timedOut?'⏰ 时间到！':'答对了！')+' '+quiz.hint:'')+'</div>'+
+      '</div><div class="feedback" id="feedback" role="status">'+(solved?(timedOut?'时间到！':'答对了！')+' '+quiz.hint:'')+'</div>'+
       '<div class="actions"><button class="quiet" data-hint>给我提示</button><button class="primary" data-next>'+(solved?'下一题':'跳过这题')+'</button></div></section>';
   }
   function handle(d) {
-    if('hint' in d){const f=document.querySelector('#feedback');if(f&&current())f.textContent=current().hint;return;}
+    if('hint' in d){const f=document.querySelector('#feedback');if(f&&current())f.textContent=current().image?current().clue:current().hint;return;}
     if('level' in d){level=Number(d.level)||0;newRound();render();return;}
     if('restart' in d){newRound();render();return;}
     if('next' in d){index++;solved=false;timedOut=false;render();main.querySelector('[data-punctuation], [data-restart]')?.focus();return;}
@@ -510,7 +574,7 @@ const punctuationBattle=createBattle({
 const englishBattle=createBattle({
   page:'english',title:'英文大作战',subtitle:'看图选出正确的英文单词。',
   questions:englishQuestions,starPrefix:'battle-e-',mastered:false,picture:true,
-  levelTip:'基础看身边事物，进阶认动作，高手挑战海边词汇。每轮最多 15 题，同一题每天最多得 1 颗星。'
+  levelTip:'基础看身边事物，进阶认动作，高手挑战海边词汇。64 道看图题，每轮随机抽 15 道，同一题每天最多得 1 颗星。'
 });
 
 // ===== 读书小屋：每天打卡 +2 星，可记录阅读分钟 =====
@@ -534,11 +598,11 @@ function renderReading() {
   const totalMin=Object.values(state.readDays||{}).reduce((sum,v)=>sum+v,0);
   const streak=readStreak();
   return header('读书小屋','每天读一小会儿，攒下星星，也攒下好多故事。')+'<div class="pane">'+
-    '<section class="card read-card"><div class="read-hero"><div class="read-badge" aria-hidden="true">📖</div>'+
+    '<section class="card read-card"><div class="read-hero"><div class="read-badge" aria-hidden="true"><img src="./art/ui-nav-reading.jpg" alt="" draggable="false"></div>'+
       '<div><h2>'+(checked?'今天已经读完啦！':'今天读书打卡')+'</h2><p>打卡就能获得 <strong>2 颗星星 ★</strong>，还能记下今天读了多少分钟。</p></div></div>'+
     '<div class="bar" role="progressbar" aria-label="今日阅读进度" aria-valuenow="'+minutes+'" aria-valuemax="'+readGoal+'"><span style="width:'+pct+'%"></span></div>'+
     '<p class="water-tip">今天读了 '+minutes+' 分钟'+(minutes>=readGoal?'，已经达到小目标啦！':'，建议每天 '+readGoal+' 分钟。')+'</p>'+
-    '<div class="actions"><button class="'+(checked?'quiet':'primary')+'" data-read="toggle">'+(checked?'✓ 已打卡 · 点此撤销':'📖 今天读完啦 · +2★')+'</button>'+
+    '<div class="actions"><button class="'+(checked?'quiet':'primary')+'" data-read="toggle">'+(checked?'✓ 已打卡 · 点此撤销':'今天读完啦 · +2★')+'</button>'+
       '<button class="quiet" data-read="10">＋ 10 分钟</button><button class="quiet" data-read="-10">－ 10 分钟</button></div></section>'+
     '<div class="read-stats"><div class="card"><h2>连续打卡</h2><strong>'+streak+' 天</strong><p>一天一天连起来，习惯就长出来啦。</p></div>'+
       '<div class="card"><h2>累计记录</h2><strong>'+totalDays+' 天</strong><p>一共读了约 '+totalMin+' 分钟，继续加油！</p></div></div>'+
@@ -548,6 +612,104 @@ function renderReading() {
       return '<div class="water-day'+(isToday?' today':'')+'"><div class="water-bar-wrap"><span class="water-bar'+(row.checked?' read-bar':'')+'" style="height:'+h+'%"></span></div>'+
         '<small>'+weekLabels[weekday(row.day)].slice(1)+'</small><b>'+row.minutes+'</b></div>';
     }).join('')+'</div><small>柱子是当天阅读分钟数，颜色更亮的是已打卡的日子。达到 '+readGoal+' 分钟会更棒哦。</small></section></div>';
+}
+
+const pianoGoal=15;
+const pianoReward=2;
+const pianoStarKey='habit-piano';
+const practiceMinutes=day=>state.practiceDays?.[day]||0;
+
+function renderPiano() {
+  const date=dateKey();
+  const minutes=practiceMinutes(date);
+  const rewarded=Object.hasOwn(today(),pianoStarKey);
+  const progress=Math.round(Math.min(100,minutes*100/pianoGoal));
+  const week=Array.from({length:7},(_,i)=>shiftDay(date,i-6));
+  return header('弹琴','选一段喜欢的旋律，从慢慢练一个小节开始。',true)+'<div class="pane">'+
+    '<section class="card learning-card"><div class="section-head"><h2 class="painted-heading"><img src="./art/ui-nav-piano.jpg" alt="" draggable="false">今天练了 '+minutes+' 分钟</h2><small class="tiny-tag">'+
+    (rewarded?'今天已得 2 颗星':'累计 15 分钟得 2 颗星')+'</small></div>'+
+    '<div class="bar" role="progressbar" aria-label="练琴进度" aria-valuenow="'+progress+'"><span style="width:'+progress+'%"></span></div>'+
+    '<p>可以分几次练习。练完后记下实际练习的分钟数。</p><div class="actions">'+
+    '<button class="primary" data-piano-timer>打开 15 分钟计时</button>'+
+    '<button class="quiet" data-piano-add="5">记 5 分钟</button><button class="quiet" data-piano-add="10">记 10 分钟</button>'+
+    '<button class="quiet" data-piano-add="15">记 15 分钟</button></div>'+
+    '<form id="piano-form" class="fields piano-edit"><label>更正今天的总分钟数<input name="minutes" type="number" min="0" max="999" required value="'+minutes+'"></label>'+
+    '<div><button class="quiet">保存更正</button></div></form></section>'+
+    '<section class="card"><h2>最近 7 天</h2><ul class="habit-week">'+week.map(day=>
+      '<li><small>'+weekLabels[weekday(day)]+'</small><b>'+practiceMinutes(day)+'</b><small>分钟</small></li>').join('')+'</ul></section></div>';
+}
+
+function savePractice(minutes) {
+  if(!Number.isInteger(minutes)||minutes<0||minutes>999) return;
+  const day=dateKey(), before=practiceMinutes(day);
+  if(minutes===before) return;
+  const reward=state.days[day]?.[pianoStarKey]?.points;
+  if(reward&&minutes<pianoGoal&&earned()-allocated()<reward) {
+    announce('这 2 颗星星已用于兑换，暂时不能把练习记录调整到目标以下。');
+    return;
+  }
+  if(!update(next=>{
+    const practice=next.practiceDays ||= {};
+    if(minutes>0) practice[day]=minutes;
+    else delete practice[day];
+    if(minutes>=pianoGoal&&!reward) {
+      const log=next.days[day] ||= {};
+      log[pianoStarKey]={points:pianoReward};
+    } else if(minutes<pianoGoal&&reward) {
+      const log=next.days[day];
+      delete log[pianoStarKey];
+      if(!Object.keys(log).length) delete next.days[day];
+    }
+  })) return;
+  render();
+  if(minutes>=pianoGoal&&!reward) {
+    celebrate(main.querySelector('[data-piano-timer]'));
+    announce('达成今天的练琴目标，获得 2 颗星星！');
+  } else announce('已保存今天的练琴时间。');
+}
+
+const mealFor=day=>state.mealDays?.[day]||{};
+
+function renderMeals() {
+  const date=dateKey(), todayMeals=mealFor(date);
+  const week=Array.from({length:7},(_,i)=>shiftDay(date,i-6));
+  const cards=Object.entries(mealNames).map(([meal,name])=>
+    '<section class="card meal-card"><h2>'+name+'</h2><div class="meal-steps">'+
+    Object.entries(mealSteps).map(([step,label])=>{
+      const checked=todayMeals[meal]?.[step]===true;
+      return '<button type="button" class="quiet meal-step" data-meal="'+meal+'" data-meal-step="'+step+'" aria-pressed="'+checked+
+        '"><span aria-hidden="true">'+(checked?'✓':'○')+'</span> '+label+'</button>';
+    }).join('')+'</div><div class="meal-feelings" role="group" aria-label="'+name+'后的感受"><small>吃完感觉</small>'+
+    Object.entries(mealFeelings).map(([id,label])=>
+      '<button type="button" class="quiet" data-meal="'+meal+'" data-meal-feeling="'+id+'" aria-pressed="'+(todayMeals[meal]?.feeling===id)+'">'+label+'</button>'
+    ).join('')+'</div></section>').join('');
+  return header('吃饭成长计划','每顿饭试一个小目标，饭后说说自己的感受。',true)+'<div class="pane">'+
+    '<div class="meal-grid">'+cards+'</div>'+
+    '<section class="card"><h2>最近 7 天</h2><ul class="habit-week">'+week.map(day=>
+      '<li><small>'+weekLabels[weekday(day)]+'</small><b>'+Object.keys(mealFor(day)).length+'</b><small>餐有记录</small></li>').join('')+
+    '</ul></section></div>';
+}
+
+function saveMealChoice(meal,step,feeling) {
+  if(!Object.hasOwn(mealNames,meal)) return;
+  if(feeling ? !Object.hasOwn(mealFeelings,feeling) : !Object.hasOwn(mealSteps,step)) return;
+  const field=feeling?'feeling':step;
+  const value=feeling||true;
+  const day=dateKey(), checked=mealFor(day)[meal]?.[field]===value;
+  if(!update(next=>{
+    const days=next.mealDays ||= {};
+    const meals=days[day] ||= {};
+    const steps=meals[meal] ||= {};
+    if(checked) {
+      delete steps[field];
+      if(!Object.keys(steps).length) delete meals[meal];
+      if(!Object.keys(meals).length) delete days[day];
+    } else steps[field]=value;
+  })) return;
+  render();
+  const control=feeling?'[data-meal-feeling="'+feeling+'"]':'[data-meal-step="'+step+'"]';
+  main.querySelector('[data-meal="'+meal+'"]'+control)?.focus({preventScroll:true});
+  announce(checked?'已撤销这条记录。':feeling?'已记下饭后的感受。':'已记下一个吃饭小目标。');
 }
 
 function getPassword() {
@@ -596,10 +758,10 @@ function renderParent() {
   return header('家长设置','修改日常安排，管理星星和奖励。')+'<div class="pane">'+
     '<div class="card"><h2>家长入口</h2><div class="actions"><button class="quiet" data-change-password>更改密码</button><button class="quiet" data-parent-lock>锁定</button></div><p id="offline-status">'+offlineText()+'</p></div>'+
     '<section class="card"><h2>离线安装与验收</h2><p>iPad 可在本机临时静态服务器下打开 http://localhost:8000，再添加到主屏幕。回到这里看到「离线内容已准备好」后，断开 Wi-Fi，从主屏幕图标重新打开并打卡一次。请勿清除浏览器网站数据；换网址前先在旧入口导出备份。</p></section>'+
-     '<section class="card"><h2>任务模板</h2><div class="fields"><label>编辑哪一天的计划<select id="plan-select">'+Object.entries(planNames).map(([id,name])=>'<option value="'+id+'" '+(id===editorPlan?'selected':'')+'>'+name+'</option>').join('')+'</select></label></div><div class="edit-list">'+list.map((item,index)=>'<div class="edit-item"><span>'+escape(item.icon+' '+item.name)+'</span><div class="actions"><button class="quiet" data-up="'+escape(item.id)+'" '+(!index?'disabled':'')+'>上移</button><button class="quiet" data-edit="'+escape(item.id)+'">编辑</button></div></div>').join('')+'</div>'+
+     '<section class="card"><h2>任务模板</h2><div class="fields"><label>编辑哪一天的计划<select id="plan-select">'+Object.entries(planNames).map(([id,name])=>'<option value="'+id+'" '+(id===editorPlan?'selected':'')+'>'+name+'</option>').join('')+'</select></label></div><div class="edit-list">'+list.map((item,index)=>'<div class="edit-item"><span><span class="editor-icon" aria-hidden="true">'+paintedIcon(item.icon)+'</span>'+escape(item.name)+'</span><div class="actions"><button class="quiet" data-up="'+escape(item.id)+'" '+(!index?'disabled':'')+'>上移</button><button class="quiet" data-edit="'+escape(item.id)+'">编辑</button></div></div>').join('')+'</div>'+
     '<form id="task-form" class="fields"><h2>'+(task?'编辑任务':'新增任务')+'</h2><label>任务名<input name="name" required maxlength="45" value="'+escape(task?.name||'')+'"></label>'+
     '<label>提示或用品<input name="note" maxlength="90" value="'+escape(task?.note||'')+'"></label>'+
-    '<div class="form-grid"><label>图标<select name="icon">'+iconList.map(icon=>'<option '+(icon===task?.icon?'selected':'')+'>'+icon+'</option>').join('')+'</select></label>'+
+    '<div class="form-grid"><label>图标<select name="icon">'+taskIconOptions.map(([icon,label])=>'<option value="'+icon+'" '+(icon===task?.icon?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
     n('points','星星数量',task?.points??1,20)+n('minutes','计时分钟（0 为关闭）',task?.minutes??0,180)+n('rest','休息分钟',task?.rest??0,30)+'</div>'+
     '<div class="actions"><button class="primary">保存任务</button>'+(task?'<button class="quiet" type="button" data-cancel-task>取消编辑</button><button class="quiet danger" type="button" data-delete="'+escape(task.id)+'">移出每日模板</button>':'')+'</div></form></section>'+
     familySettings()+'<section class="card"><h2>兑换审批</h2><div class="edit-list">'+(pending.map(item=>'<div class="edit-item"><span>'+escape(item.name)+' · '+item.cost+unit(item)+(item.owner?' · '+accountNames[item.owner]+'账户':'')+'</span><div class="actions"><button class="primary" data-approve="'+escape(item.id)+'">批准</button><button class="quiet" data-deny="'+escape(item.id)+'">退回</button></div></div>').join('')||'<p>目前没有待审批申请。</p>')+'</div></section>'+
@@ -612,7 +774,7 @@ function renderParent() {
     '<section class="card"><h2>打卡历史和备份</h2><ul class="history">'+(recent.map(day=>'<li>'+escape(day)+' · 完成 '+Object.keys(state.days[day]).length+' 项</li>').join('')||'<li>还没有历史打卡。</li>')+
     '</ul><p>数据保存在当前设备的浏览器。换设备前可导出备份，导入会替换当前记录。每台设备单独设置密码，密码不包含在打卡备份里。</p><div class="actions"><button class="quiet" data-export>导出备份</button><button class="quiet" data-import>导入备份</button><input type="file" accept=".json,application/json" id="import-file" hidden></div></section></div>';
 }
-const pages = {today:renderToday,punctuation:punctuationBattle.view,english:englishBattle.view,reading:renderReading,water:renderWater,pet:renderPet,shop:renderShop,parent:renderParent};
+const pages = {piano:renderPiano,meals:renderMeals,today:renderToday,punctuation:punctuationBattle.view,english:englishBattle.view,reading:renderReading,water:renderWater,pet:renderPet,shop:renderShop,parent:renderParent};
 function render() {
   activeDay = dateKey();
   main.innerHTML = pages[page]();
@@ -677,9 +839,16 @@ function validBackup(data) {
   const currency = item => item.currency===undefined || ['stars','family'].includes(item.currency);
   const validWater = value => record(value)&&Object.entries(value).every(([day,count])=>date(day)&&day<=dateKey()&&num(count,99));
   const validRead = value => record(value)&&Object.entries(value).every(([day,min])=>date(day)&&day<=dateKey()&&num(min,999));
+  const validMeals = value => record(value)&&Object.entries(value).every(([day,meals])=>
+    date(day)&&day<=dateKey()&&record(meals)&&Object.entries(meals).every(([meal,steps])=>
+      Object.hasOwn(mealNames,meal)&&record(steps)&&Object.entries(steps).every(([step,value])=>step==='feeling'
+        ? str(value)&&Object.hasOwn(mealFeelings,value)
+        : Object.hasOwn(mealSteps,step)&&value===true)));
   const validAccount = value => record(value)&&record(value.days)&&Object.entries(value.days).every(([day,met])=>date(day)&&day<=dateKey()&&typeof met==='boolean')&&num(value.opening,99999);
   const validAccounts = value => record(value)&&validAccount(value.dad)&&validAccount(value.mom);
-  return record(data)&&[1,2,3,4,5].includes(data.version)&&validTasks(data.tasks)&&Array.isArray(data.rewards)&&record(data.days)&&Array.isArray(data.requests)&&
+  return record(data)&&[1,2,3,4,5].includes(data.version)&&
+    (data.practiceDays===undefined||validRead(data.practiceDays))&&
+    (data.mealDays===undefined||validMeals(data.mealDays))&&validTasks(data.tasks)&&Array.isArray(data.rewards)&&record(data.days)&&Array.isArray(data.requests)&&
     data.rewards.every(r=>record(r)&&id(r.id)&&str(r.name)&&str(r.icon)&&num(r.cost,999)&&r.cost>0&&currency(r))&&
     Object.entries(data.days).every(([day,items])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&record(items)&&Object.entries(items).every(([task,row])=>id(task)&&record(row)&&num(row.points,20)))&&
     data.requests.every(r=>record(r)&&id(r.id)&&str(r.name)&&num(r.cost,999)&&r.cost>0&&currency(r)&&['pending','approved','denied'].includes(r.status)&&(r.owner===undefined||['dad','mom'].includes(r.owner)))&&
@@ -711,6 +880,18 @@ main.addEventListener('click',event=>{
   }
   if(page==='parent' && !parentUnlocked()) return;
   if(d.open) {page=d.open;render();window.scrollTo(0,0);return;}
+  if(page==='piano'&&'pianoTimer' in d) {
+    openTimer({name:'弹琴练习',minutes:pianoGoal,rest:0});
+    return;
+  }
+  if(page==='piano'&&'pianoAdd' in d) {
+    savePractice(Math.min(999,practiceMinutes(dateKey())+Number(d.pianoAdd)));
+    return;
+  }
+  if(page==='meals'&&d.meal&&(d.mealStep||d.mealFeeling)) {
+    saveMealChoice(d.meal,d.mealStep,d.mealFeeling);
+    return;
+  }
   if(d.check) {
     const task=activeTasks().find(item=>item.id===d.check);
     if(!task) return;
@@ -829,13 +1010,17 @@ main.addEventListener('change',async event=>{
     if(!validBackup(data)) throw new Error();
     if(!confirm('导入会替换这台设备上的任务、积分和历史。确定导入？')) return;
     if(!parentUnlocked()||page!=='parent') return;
-    if(update(next=>Object.assign(next,upgrade(data)))) {editTask=null;editReward=null;render();announce('备份已导入。');}
+    if(update(next=>Object.assign(next,{practiceDays:{},mealDays:{}},upgrade(data)))) {editTask=null;editReward=null;render();announce('备份已导入。');}
   } catch {announce('无法导入，请选择星星学习台导出的有效备份。');}
 });
 main.addEventListener('submit',async event=>{
   event.preventDefault();
   const form=event.target;
   const input=new FormData(form);
+  if(page==='piano'&&form.id==='piano-form') {
+    savePractice(Number(input.get('minutes')));
+    return;
+  }
   if(form.id==='parent-auth' && page==='parent'){
     if(authBusy) return;
     const feedback=form.querySelector('#auth-feedback');
@@ -911,7 +1096,7 @@ main.addEventListener('submit',async event=>{
     })) {editReward=null;render();announce('奖励已保存。');}
   }
 });
-function checkDay() {if(dateKey()!==activeDay&&page==='today') render();}
+function checkDay() {if(dateKey()!==activeDay&&['today','piano','meals'].includes(page)) render();}
 document.addEventListener('visibilitychange',checkDay);
 setInterval(checkDay,30000);
 render();
@@ -921,7 +1106,7 @@ function offlineText() {
   return '此入口还没有离线缓存。家庭 HTTP 网址需要托管设备保持开启。';
 }
 function markOffline(event) {
-  if(event.data?.type!=='study-desk-offline' || event.data?.version!==15) return;
+  if(event.data?.type!=='study-desk-offline' || event.data?.version!==17) return;
   offlineReady=true;
   const status=document.querySelector('#offline-status');
   if(status) status.textContent=offlineText();

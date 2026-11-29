@@ -92,9 +92,7 @@ nav button{
   padding:11px 14px;border-radius:16px;font-weight:700;color:var(--muted);
   border:1.5px solid transparent;transition:background .18s,color .18s,transform .18s,border-color .18s;
 }
-nav button .nav-ico{width:24px;height:24px;flex:none;transition:transform .2s;color:var(--sky-deep)}
-nav button:nth-child(3n+2) .nav-ico{color:var(--flower)}
-nav button:nth-child(3n+1) .nav-ico{color:var(--brand-deep)}
+nav button .nav-ico{width:27px;height:27px;flex:none;transition:transform .2s}
 nav button:hover{background:var(--brand-tint);color:var(--brand-deep);border-color:var(--line)}
 nav button:hover .nav-ico{transform:translateY(-2px) rotate(-6deg)}
 nav button[aria-current=page]{
@@ -104,8 +102,8 @@ nav button[aria-current=page]::after{content:"✦";position:absolute;right:12px;
 .side-note{margin-top:auto;padding:14px 15px;border-radius:18px;display:flex;align-items:center;gap:11px;
   font-size:13.5px;color:var(--muted);line-height:1.55;
   background:linear-gradient(135deg,var(--sky-soft),var(--brand-tint));border:1.5px dashed #bcd9cf}
-.berry-ico{width:40px;height:40px;flex:none;animation:berry-sway 4s ease-in-out infinite}
-@keyframes berry-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.side-shell{width:40px;height:40px;flex:none;animation:shell-sway 4s ease-in-out infinite}
+@keyframes shell-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 
 main{padding:20px clamp(18px,3vw,42px) 52px;min-width:0}
 
@@ -116,7 +114,8 @@ main{padding:20px clamp(18px,3vw,42px) 52px;min-width:0}
   border-radius:var(--r-pill);font-weight:800;color:#7a5410;
   background:linear-gradient(105deg,var(--gold-1),var(--gold-2));
   border:2px solid #fff4cf;box-shadow:0 5px 14px rgba(214,160,53,.3),var(--sh-in)}
-.wallet::before{content:"✦";color:#fff;text-shadow:0 1px 2px #a96c1b}
+.date-display{display:inline-flex;align-items:center;gap:7px}
+.date-display img,.wallet img{width:22px;height:22px;object-fit:contain;mix-blend-mode:multiply}
 
 /* ---------- Hero 绘本舞台（精美插画作背景，文字压在左侧柔雾上） ---------- */
 .hero{
@@ -195,7 +194,7 @@ main{padding:20px clamp(18px,3vw,42px) 52px;min-width:0}
   font-weight:800;font-size:17px;box-shadow:var(--sh-1)}
 .quest.done .quest-node{background:linear-gradient(150deg,#ffd977,var(--gold-2));border-color:#a96c1b;color:#8a6113;
   box-shadow:0 5px 12px rgba(214,160,53,.4)}
-.quest-flag{width:20px;height:20px}
+.quest-flag{width:25px;height:25px;object-fit:contain;mix-blend-mode:multiply}
 .quest.current .quest-node{background:linear-gradient(150deg,#8fd3ad,var(--brand));border-color:#fff;color:#fff;
   transform:scale(1.12);box-shadow:0 0 0 6px rgba(127,199,154,.28),0 6px 14px rgba(23,90,91,.3);
   animation:node-pulse 2s ease-in-out infinite}
@@ -315,11 +314,6 @@ main{padding:20px clamp(18px,3vw,42px) 52px;min-width:0}
   border-radius:var(--r-md);margin-bottom:12px;border:1.5px solid var(--line);
   background:var(--sky-soft)}
 .habitat-full .pet-scene{height:auto;max-height:400px}
-.pet-trail{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0;margin:16px 0 0}
-.pet-trail li{padding:10px;background:var(--paper);border-radius:12px;border:1.5px solid var(--line);
-  font-size:14px;transition:transform .15s}
-.pet-trail li[aria-current=step]{background:linear-gradient(120deg,var(--brand),var(--brand-deep));color:#fff;
-  border-color:#fff8;box-shadow:0 6px 16px rgba(23,90,91,.28);transform:translateY(-2px)}
 .habitat .bar{background:#e5efe1}
 .habitat .bar span{background:linear-gradient(90deg,#8bcaba,var(--brand))}
 
@@ -388,7 +382,8 @@ dialog::backdrop{background:rgba(60,74,58,.42);-webkit-backdrop-filter:blur(4px)
 
 /* ---------- 打卡庆祝特效 ---------- */
 .fx-host{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.fx-bit{position:absolute;font-size:24px;line-height:1;opacity:0;
+.fx-bit{position:absolute;width:24px;height:24px;opacity:0;
+  border-radius:50%;background-position:center;background-size:contain;background-repeat:no-repeat;mix-blend-mode:multiply;
   transform:translate(-50%,-50%);animation:fx-fly 1.05s cubic-bezier(.16,.7,.3,1) forwards;
   filter:drop-shadow(0 2px 3px rgba(90,72,50,.25))}
 .fx-ring{position:absolute;width:16px;height:16px;border:3px solid var(--gold-2);border-radius:50%;
@@ -399,16 +394,20 @@ dialog::backdrop{background:rgba(60,74,58,.42);-webkit-backdrop-filter:blur(4px)
   100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
 
 /* ---------- 手绘角色动画 ---------- */
-.cartoon{display:block;overflow:visible}
-.nav-ico{width:24px;height:24px;flex:none}
+.nav-ico{display:block;object-fit:contain;mix-blend-mode:multiply}
 .water-hero .water-photo{background:#fff9eb;width:112px;height:112px;flex:none;border-radius:24px;object-fit:cover;
   border:2px solid #fff;box-shadow:var(--sh-2);animation:water-float 3.2s ease-in-out infinite}
 @keyframes water-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-.account-title .c-avatar{width:48px;height:48px;flex:none}
-.pet-trail li{display:flex;align-items:center;gap:8px}
-.pet-stage-thumb{width:54px;height:46px;flex:none;object-fit:cover;border-radius:9px}
+.family-avatar{display:block;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.account-title .family-avatar{width:53px;height:53px}
+.painted-icon{display:block;width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply}
+.painted-heading{display:flex;align-items:center;gap:8px}
+.painted-heading img{width:28px;height:28px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+.read-badge img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply}
+.editor-icon{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;margin-right:6px}
+.side-shell{object-fit:contain;mix-blend-mode:multiply}
 .member-block h3{display:flex;align-items:center;gap:8px}
-.member-block h3 .c-avatar{width:38px;height:38px;flex:none}
+.member-block h3 .family-avatar{width:42px;height:42px}
 
 /* ---------- 响应式 ---------- */
 @media(max-width:950px){
@@ -430,7 +429,7 @@ dialog::backdrop{background:rgba(60,74,58,.42);-webkit-backdrop-filter:blur(4px)
   nav::-webkit-scrollbar{display:none}
   nav button{flex:1 0 66px;min-width:66px;justify-content:center;flex-direction:column;gap:2px;padding:5px 0;font-size:10.5px;
     white-space:nowrap;border-radius:10px}
-  nav button .nav-ico{width:21px;height:21px}
+  nav button .nav-ico{width:23px;height:23px}
   nav button[aria-current=page]::after{display:none}
   main{padding:6px 14px 92px}
   .hero{min-height:150px;margin-bottom:16px;padding:20px 18px;
@@ -464,12 +463,31 @@ dialog::backdrop{background:rgba(60,74,58,.42);-webkit-backdrop-filter:blur(4px)
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
-  .world-bg .cloud,.world-bg .mote,.world-bg .sun-glow,.berry-ico,
+  .world-bg .cloud,.world-bg .mote,.world-bg .sun-glow,.side-shell,
   .water-hero .water-photo,.bar span::after,.quiz-timebar span.urgent,
   .quest-sky i,.quest.current .quest-node{animation:none}
   .fx-host{display:none}
 }
 
-@media(max-width:420px){
-  .pet-trail{grid-template-columns:1fr}
+
+/* ---------- 弹琴与吃饭成长计划 ---------- */
+.learning-card{background:linear-gradient(135deg,var(--paper),var(--sky-soft))}
+.piano-edit{grid-template-columns:minmax(0,1fr) auto;align-items:end;max-width:390px}
+.piano-edit button{min-height:44px}
+.habit-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:0;list-style:none;margin:12px 0 0}
+.habit-week li{text-align:center;padding:7px 2px;border-radius:10px;background:var(--brand-tint)}
+.habit-week li:last-child{background:var(--brand-soft)}
+.habit-week b{color:var(--brand-deep);font-size:20px}
+.habit-week small{font-size:11px}
+.meal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+.meal-card{margin-bottom:12px;padding:17px}
+.meal-steps{display:grid;gap:8px;margin-top:12px}
+.meal-step{min-height:44px;text-align:left;background:var(--paper-2);border-color:var(--line)}
+.meal-step[aria-pressed=true],.meal-feelings button[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand)}
+.meal-feelings{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.meal-feelings small{width:100%}
+.meal-feelings button{padding:5px 8px;min-height:40px;font-size:13px}
+.meal-step span{display:inline-block;width:1.2em;font-weight:900}
+@media(max-width:740px){
+  nav button[data-page=meals]{flex-basis:84px;min-width:84px}
 }
